@@ -363,6 +363,12 @@ public class ConvertTest implements JSpecSupport {
     }
 
     @Test
+    public void shouldReturnNullWhenConvertingANullDateToLocalDate() {
+        java.util.Date date = null;
+        the(Convert.toLocalDate(date)).shouldBeNull();
+    }
+
+    @Test
     public void shouldConvertToLocalDate(){
         java.util.Date d = new java.sql.Date(System.currentTimeMillis());
         LocalDate lDate = Convert.toLocalDate(d);

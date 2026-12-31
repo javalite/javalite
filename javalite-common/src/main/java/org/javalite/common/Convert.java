@@ -326,6 +326,9 @@ public final class Convert {
     }
 
     public static LocalDate toLocalDate(java.util.Date date){
+        if (date == null) {
+            return null;
+        }
         Instant instant = Instant.ofEpochMilli(date.getTime());
         ZonedDateTime zone = instant.atZone(ZoneId.systemDefault());
         return zone.toLocalDate();
